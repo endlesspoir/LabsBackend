@@ -1,0 +1,91 @@
+server:
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: marketplace-backend
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/marketplace}
+    username: ${DB_USERNAME:marketplace}
+    password: ${DB_PASSWORD:marketplace_password}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: ${JPA_SHOW_SQL:false}
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 2s
+      ssl:
+        enabled: ${REDIS_SSL:false}
+      repositories:
+        enabled: false
+
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    serialization:
+      write-dates-as-timestamps: false
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 30MB
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-secret-key-dev-secret-key-dev-secret-key-12345}
+    expiration: ${JWT_EXPIRATION:24h}
+  cache:
+    catalog-ttl: ${CATALOG_CACHE_TTL:90s}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:*}
+  seed:
+    enabled: ${SEED_DATA:true}
+    admin-email: ${ADMIN_EMAIL:admin@shop.local}
+    admin-password: ${ADMIN_PASSWORD:admin12345}
+    customer-email: ${DEMO_CUSTOMER_EMAIL:customer@shop.local}
+    customer-password: ${DEMO_CUSTOMER_PASSWORD:customer12345}
+
+amazon:
+  endpoint: ${S3_ENDPOINT:http://localhost:9000}
+  public-base-url: ${S3_PUBLIC_URL:http://localhost:9000}
+  access-key: ${S3_ACCESS_KEY:minioadmin}
+  secret-key: ${S3_SECRET_KEY:minioadmin123}
+  bucket: ${S3_BUCKET:product-images}
+  region: ${S3_REGION:us-east-1}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    disable-swagger-default-url: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.marketplace.backend: INFO
