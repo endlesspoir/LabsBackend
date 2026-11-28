@@ -1,0 +1,54 @@
+services:
+  - type: web
+    name: marketplace-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /actuator/health
+    autoDeploy: true
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: REDIS_HOST
+        sync: false
+      - key: REDIS_PORT
+        sync: false
+      - key: REDIS_PASSWORD
+        sync: false
+      - key: REDIS_SSL
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRATION
+        value: "24h"
+      - key: CATALOG_CACHE_TTL
+        value: "90s"
+      - key: CORS_ALLOWED_ORIGINS
+        value: "*"
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_PUBLIC_URL
+        sync: false
+      - key: S3_ACCESS_KEY
+        sync: false
+      - key: S3_SECRET_KEY
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_REGION
+        value: "us-east-1"
+      - key: SEED_DATA
+        value: "true"
+      - key: ADMIN_EMAIL
+        value: "admin@shop.local"
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DEMO_CUSTOMER_EMAIL
+        value: "customer@shop.local"
+      - key: DEMO_CUSTOMER_PASSWORD
+        sync: false
