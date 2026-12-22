@@ -40,6 +40,8 @@ REST API интернет-магазина: **Java 21 / Spring Boot 3.2.5** (а�
 
 `docker-compose.yml` поднимает `app` (8080), `db` (PostgreSQL 15, volume `postgres_data`), `redis` (Redis 7, volume `redis_data`) и `minio` (9000/9001, volume `minio_data`). `Dockerfile` — multi-stage (`deps → builder → runtime`), запуск от non-root пользователя `appuser` (аналог `USER node`), healthcheck на `/actuator/health`.
 
+Временный публичный доступ для приложения и фото: `./scripts/public.sh` (Cloudflare Quick Tunnel, при недоступности — резервный Pinggy).
+
 Остановка: `docker compose down` (данные сохраняются в volumes) или `docker compose down -v` (удалить данные).
 
 ## Демо-данные
