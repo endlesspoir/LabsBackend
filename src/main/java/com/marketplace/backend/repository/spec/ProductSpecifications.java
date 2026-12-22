@@ -8,9 +8,6 @@ import org.springframework.data.jpa.domain.Specification;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Все фильтры каталога выполняются на уровне БД (SQL WHERE), без фильтрации в памяти.
- */
 public final class ProductSpecifications {
 
     private ProductSpecifications() {

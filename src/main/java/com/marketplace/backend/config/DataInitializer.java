@@ -55,9 +55,7 @@ public class DataInitializer implements ApplicationRunner {
         createUser(adminEmail, adminPassword, Role.ADMIN);
         createUser(customerEmail, customerPassword, Role.CUSTOMER);
 
-        if (productRepository.count() == 0) {
-            seedProducts();
-        }
+        seedProducts();
     }
 
     private void createUser(String email, String password, Role role) {
@@ -82,21 +80,47 @@ public class DataInitializer implements ApplicationRunner {
                 new SeedProduct("Рюкзак CityPack 20 л", "Отделение для ноутбука 15.6\" и водоотталкивающая ткань.", "4590.00", 4.4, 55, "#475569", "#0f766e"),
                 new SeedProduct("Кроссовки Stride Runner", "Лёгкие беговые кроссовки с амортизирующей подошвой.", "6990.00", 4.2, 35, "#ea580c", "#f59e0b"),
                 new SeedProduct("Настольная лампа Luma", "LED-лампа с регулировкой яркости и температуры света.", "3290.00", 4.1, 42, "#f59e0b", "#fde047"),
-                new SeedProduct("Термобутылка KeepCold 750 мл", "Держит холод до 24 часов, тепло — до 12 часов.", "1690.00", 4.5, 48, "#0369a1", "#38bdf8")
+                new SeedProduct("Термобутылка KeepCold 750 мл", "Держит холод до 24 часов, тепло — до 12 часов.", "1690.00", 4.5, 48, "#0369a1", "#38bdf8"),
+                new SeedProduct("Планшет Vertex 11", "Экран 11\" 2K, 128 ГБ памяти, поддержка стилуса.", "34990.00", 4.6, 18, "#1d4ed8", "#0f172a"),
+                new SeedProduct("Механическая клавиатура KeyForge 75", "Hot-swap переключатели, RGB-подсветка и Bluetooth.", "7490.00", 4.7, 26, "#7c3aed", "#ec4899"),
+                new SeedProduct("Мышь Vector Pro", "Сенсор 26000 DPI, беспроводное подключение, до 70 часов работы.", "4290.00", 4.6, 44, "#0f766e", "#22d3ee"),
+                new SeedProduct("Монитор Vision 27 QHD", "IPS-матрица 27\", 165 Гц, разрешение 2560x1440.", "28990.00", 4.8, 14, "#1e293b", "#3b82f6"),
+                new SeedProduct("Колонка SoundCube Mini", "Компактная Bluetooth-колонка с автономностью до 12 часов.", "5490.00", 4.3, 38, "#be123c", "#fb7185"),
+                new SeedProduct("Фитнес-браслет Track Band 3", "AMOLED-экран, пульсоксиметр и до 14 дней автономности.", "3990.00", 4.2, 60, "#065f46", "#34d399"),
+                new SeedProduct("Портативное зарядное устройство PowerCore 20K", "Ёмкость 20000 мАч, быстрая зарядка до 65 Вт.", "4990.00", 4.7, 33, "#0f172a", "#64748b"),
+                new SeedProduct("Умная лампа Glow Mini", "RGB-подсветка, управление через Wi-Fi и голосовые команды.", "2490.00", 4.1, 50, "#7c3aed", "#f0abfc"),
+                new SeedProduct("Кофемашина BrewOne", "Рожковая кофемашина, 15 бар, автоматическое приготовление капучино.", "24990.00", 4.5, 9, "#78350f", "#f59e0b"),
+                new SeedProduct("Электрочайник AquaBoil", "Объём 1.7 л, регулировка температуры и поддержание тепла.", "3490.00", 4.4, 47, "#0c4a6e", "#38bdf8"),
+                new SeedProduct("Блендер MixPro 1200", "Мощность 1200 Вт, чаша 2 л, режимы для смузи и льда.", "6990.00", 4.3, 21, "#7f1d1d", "#f97316"),
+                new SeedProduct("Робот-пылесос CleanBot S7", "Лидар, влажная уборка и построение карты помещения.", "31990.00", 4.6, 11, "#334155", "#94a3b8"),
+                new SeedProduct("Увлажнитель воздуха MistAir", "Бак 4.5 л, ультразвуковой распылитель, до 40 часов работы.", "5290.00", 4.2, 28, "#0e7490", "#67e8f9"),
+                new SeedProduct("Настольный органайзер DeskFlow", "Бамбуковый органайзер с отделениями для документов и мелочей.", "2190.00", 4.0, 65, "#92400e", "#d97706"),
+                new SeedProduct("Кресло ErgoLine Pro", "Сетчатая спинка, поясничная поддержка и регулируемый подголовник.", "27990.00", 4.7, 7, "#1f2937", "#6b7280"),
+                new SeedProduct("Плед SoftHome 150x200", "Мягкий флисовый плед, не скатывается после стирки.", "2990.00", 4.5, 54, "#831843", "#f472b6"),
+                new SeedProduct("Набор контейнеров FreshBox (5 шт.)", "Герметичные крышки, подходят для микроволновки и посудомоечной машины.", "1890.00", 4.4, 72, "#166534", "#4ade80"),
+                new SeedProduct("Бутылка для спорта HydroMax 1 л", "Герметичная крышка, мерная шкала и съёмный шейкер.", "1490.00", 4.3, 80, "#1e40af", "#60a5fa"),
+                new SeedProduct("Книга «Чистый код»", "Роберт Мартин. Практические принципы написания поддерживаемого кода.", "2190.00", 4.9, 16, "#0f172a", "#334155"),
+                new SeedProduct("Настольная игра Carcassonne", "Классическая стратегия для компании: дороги, города и монастыри.", "3490.00", 4.8, 23, "#14532d", "#f59e0b"),
+                new SeedProduct("Гантели разборные FitSet 20 кг", "Пара гантелей с регулируемым весом до 10 кг каждая.", "5990.00", 4.6, 19, "#1f2937", "#9ca3af"),
+                new SeedProduct("Термокружка TravelMug 450 мл", "Вакуумная кружка с герметичной крышкой, держит тепло до 6 часов.", "1990.00", 4.4, 58, "#7c2d12", "#fb923c")
         );
 
+        int created = 0;
         int index = 1;
         for (SeedProduct seed : seeds) {
-            productRepository.save(new Product()
-                    .setTitle(seed.title())
-                    .setDescription(seed.description())
-                    .setPrice(new BigDecimal(seed.price()))
-                    .setRating(seed.rating())
-                    .setImages(createImages(index, seed))
-                    .setStockQuantity(seed.stock()));
+            if (!productRepository.existsByTitleIgnoreCase(seed.title())) {
+                productRepository.save(new Product()
+                        .setTitle(seed.title())
+                        .setDescription(seed.description())
+                        .setPrice(new BigDecimal(seed.price()))
+                        .setRating(seed.rating())
+                        .setImages(createImages(index, seed))
+                        .setStockQuantity(seed.stock()));
+                created++;
+            }
             index++;
         }
-        log.info("Seeded {} demo products", seeds.size());
+        log.info("Seeded {} new demo products", created);
     }
 
     private List<String> createImages(int index, SeedProduct seed) {
