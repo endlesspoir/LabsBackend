@@ -41,7 +41,7 @@ services:
       - key: S3_BUCKET
         sync: false
       - key: S3_REGION
-        value: "us-east-1"
+        sync: false
       - key: SEED_DATA
         value: "true"
       - key: ADMIN_EMAIL
