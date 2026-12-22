@@ -91,6 +91,24 @@ services:
       timeout: 3s
       retries: 20
 
+  tunnel-minio:
+    image: cloudflare/cloudflared:latest
+    container_name: marketplace-tunnel-minio
+    profiles: ["public"]
+    command: ["tunnel", "--no-autoupdate", "--url", "http://minio:9000"]
+    depends_on:
+      minio:
+        condition: service_healthy
+
+  tunnel-app:
+    image: cloudflare/cloudflared:latest
+    container_name: marketplace-tunnel-app
+    profiles: ["public"]
+    command: ["tunnel", "--no-autoupdate", "--url", "http://app:8080"]
+    depends_on:
+      app:
+        condition: service_started
+
 volumes:
   postgres_data:
   redis_data:
